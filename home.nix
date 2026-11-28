@@ -105,26 +105,6 @@
       telescope = {
         enable = true;
 
-        # settings = {
-        #   defaults = {
-        #     file_ignore_patterns = [
-        #       "node_modules"
-        #       ".git"
-        #     ];
-        #   };
-        #   pickers = {
-        #     find_files = {
-        #       find_command = [
-        #         "rg"
-        #         "--files"
-        #         "--hidden"
-        #         "--glob"
-        #         "!.git"
-        #       ];
-        #     };
-        #   };
-        # };
-
         keymaps = {
           # "<leader>f" = "find_files";
           "<leader>r" = "live_grep";
