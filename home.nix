@@ -92,28 +92,28 @@
       telescope = {
         enable = true;
 
-        settings = {
-          defaults = {
-            file_ignore_patterns = [
-              "node_modules"
-              ".git"
-            ];
-          };
-          pickers = {
-            find_files = {
-              find_command = [
-                "rg"
-                "--files"
-                "--hidden"
-                "--glob"
-                "!.git"
-              ];
-            };
-          };
-        };
+        # settings = {
+        #   defaults = {
+        #     file_ignore_patterns = [
+        #       "node_modules"
+        #       ".git"
+        #     ];
+        #   };
+        #   pickers = {
+        #     find_files = {
+        #       find_command = [
+        #         "rg"
+        #         "--files"
+        #         "--hidden"
+        #         "--glob"
+        #         "!.git"
+        #       ];
+        #     };
+        #   };
+        # };
 
         keymaps = {
-          "<leader>f" = "find_files";
+          # "<leader>f" = "find_files";
           "<leader>r" = "live_grep";
           "<leader>G" = {
             action = "git_status";
@@ -327,6 +327,12 @@
     };
 
     keymaps = [
+      {
+        mode = "n";
+        key = "<leader>f";
+        action.__raw = "function() Snacks.picker.files() end";
+        options.desc = "Find files";
+      }
       {
         mode = "n";
         key = "<leader>e";
