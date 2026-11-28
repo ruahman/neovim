@@ -88,6 +88,19 @@
       fidget.enable = true;
 
       # smear-cursor.enable = true;
+      snacks = {
+        enable = true;
+        settings = {
+          picker = {
+            enabled = true;
+            hidden = true; # like rg --hidden
+            exclude = [
+              "node_modules"
+              ".git"
+            ]; # like file_ignore_patterns
+          };
+        };
+      };
 
       telescope = {
         enable = true;
