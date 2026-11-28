@@ -98,14 +98,15 @@
               "node_modules"
               ".git"
             ]; # like file_ignore_patterns
+            sources.explorer = {
+              hidden = true; # show dotfiles, like your neo-tree config
+              ignored = true; # show gitignored files too
+              layout.layout.position = "right";
+            };
           };
           explorer = {
             enabled = true;
-            layout = {
-              layout = {
-                position = "right";
-              };
-            };
+            replace_netrw = false; # leave directory handling to oil
           };
         };
       };
