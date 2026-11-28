@@ -116,14 +116,14 @@
         keymaps = {
           # "<leader>f" = "find_files";
           # "<leader>r" = "live_grep";
-          "<leader>G" = {
-            action = "git_status";
-            options.desc = "Git changed files";
-          };
-          "<leader>g" = {
-            action = "git_diffs";
-            options.desc = "Git diffs";
-          };
+          # "<leader>G" = {
+          #   action = "git_status";
+          #   options.desc = "Git changed files";
+          # };
+          # "<leader>g" = {
+          #   action = "git_diffs";
+          #   options.desc = "Git diffs";
+          # };
           # "<leader>b" = "buffers";
           # "<leader>s" = {
           #   action = "current_buffer_fuzzy_find";
@@ -361,6 +361,18 @@
           end
         '';
         options.desc = "File Explorer (Neo-tree)";
+      }
+      {
+        mode = "n";
+        key = "<leader>G";
+        action.__raw = "function() Snacks.picker.git_status() end";
+        options.desc = "Git changed files";
+      }
+      {
+        mode = "n";
+        key = "<leader>g";
+        action.__raw = "function() Snacks.picker.git_diff() end";
+        options.desc = "Git diffs";
       }
       {
         mode = "n";
