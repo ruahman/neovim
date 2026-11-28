@@ -99,6 +99,14 @@
               ".git"
             ]; # like file_ignore_patterns
           };
+          explorer = {
+            enabled = true;
+            layout = {
+              layout = {
+                position = "right";
+              };
+            };
+          };
         };
       };
 
@@ -107,7 +115,7 @@
 
         keymaps = {
           # "<leader>f" = "find_files";
-          "<leader>r" = "live_grep";
+          # "<leader>r" = "live_grep";
           "<leader>G" = {
             action = "git_status";
             options.desc = "Git changed files";
@@ -116,11 +124,11 @@
             action = "git_diffs";
             options.desc = "Git diffs";
           };
-          "<leader>b" = "buffers";
-          "<leader>s" = {
-            action = "current_buffer_fuzzy_find";
-            options.desc = "Search in current file";
-          };
+          # "<leader>b" = "buffers";
+          # "<leader>s" = {
+          #   action = "current_buffer_fuzzy_find";
+          #   options.desc = "Search in current file";
+          # };
           "gd" = {
             action = "lsp_definitions";
             options.desc = "Goto definition";
@@ -174,23 +182,23 @@
 
       web-devicons.enable = true; # file icons in the tree
 
-      neo-tree = {
-        enable = true;
-        settings = {
-          close_if_last_window = true; # quit nvim if neo-tree is the only window left
-          window = {
-            position = "right"; # "left" is the default
-            width = 35;
-          };
-          filesystem = {
-            follow_current_file.enabled = false; # highlight the file you're editing
-            filtered_items = {
-              hide_dotfiles = false;
-              hide_gitignored = false;
-            };
-          };
-        };
-      };
+      # neo-tree = {
+      #   enable = true;
+      #   settings = {
+      #     close_if_last_window = true; # quit nvim if neo-tree is the only window left
+      #     window = {
+      #       position = "right"; # "left" is the default
+      #       width = 35;
+      #     };
+      #     filesystem = {
+      #       follow_current_file.enabled = false; # highlight the file you're editing
+      #       filtered_items = {
+      #         hide_dotfiles = false;
+      #         hide_gitignored = false;
+      #       };
+      #     };
+      #   };
+      # };
 
       oil.enable = true;
 
@@ -328,10 +336,28 @@
       }
       {
         mode = "n";
+        key = "<leader>s";
+        action.__raw = "function() Snacks.picker.lines() end";
+        options.desc = "Search in current file";
+      }
+      {
+        mode = "n";
+        key = "<leader>b";
+        action.__raw = "function() Snacks.picker.buffers() end";
+        options.desc = "Buffers";
+      }
+      {
+        mode = "n";
+        key = "<leader>r";
+        action.__raw = "function() Snacks.picker.grep() end";
+        options.desc = "Live grep";
+      }
+      {
+        mode = "n";
         key = "<leader>e";
         action.__raw = ''
           function()
-            require("neo-tree.command").execute({ toggle = true, reveal = true })
+            Snacks.explorer()
           end
         '';
         options.desc = "File Explorer (Neo-tree)";
