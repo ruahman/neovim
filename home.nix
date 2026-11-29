@@ -111,43 +111,6 @@
         };
       };
 
-      telescope = {
-        enable = true;
-
-        keymaps = {
-          # "<leader>f" = "find_files";
-          # "<leader>r" = "live_grep";
-          # "<leader>G" = {
-          #   action = "git_status";
-          #   options.desc = "Git changed files";
-          # };
-          # "<leader>g" = {
-          #   action = "git_diffs";
-          #   options.desc = "Git diffs";
-          # };
-          # "<leader>b" = "buffers";
-          # "<leader>s" = {
-          #   action = "current_buffer_fuzzy_find";
-          #   options.desc = "Search in current file";
-          # };
-          "gd" = {
-            action = "lsp_definitions";
-            options.desc = "Goto definition";
-          };
-          "gr" = {
-            action = "lsp_references";
-            options = {
-              desc = "References";
-              nowait = true;
-            };
-          };
-          "gi" = {
-            action = "lsp_implementations";
-            options.desc = "Goto implementation";
-          };
-        };
-      };
-
       lazygit = {
         enable = true;
         settings = {
@@ -380,6 +343,33 @@
         key = "<leader>l";
         action.__raw = "function() require('lazygit').lazygit() end";
         options.desc = "Lazygit";
+      }
+      {
+        mode = "n";
+        key = "<leader>x";
+        action.__raw = "function() Snacks.picker.diagnostics() end";
+        options.desc = "Diagnostics (workspace)";
+      }
+      {
+        mode = "n";
+        key = "gd";
+        action.__raw = "function() Snacks.picker.lsp_definitions() end";
+        options.desc = "Goto definition";
+      }
+      {
+        mode = "n";
+        key = "gr";
+        action.__raw = "function() Snacks.picker.lsp_references() end";
+        options = {
+          desc = "References";
+          nowait = true;
+        };
+      }
+      {
+        mode = "n";
+        key = "gi";
+        action.__raw = "function() Snacks.picker.lsp_implementations() end";
+        options.desc = "Goto implementation";
       }
       {
         mode = "n";
