@@ -6,6 +6,8 @@
     vimAlias = true; # `vim` opens nixvim
     viAlias = true; # optional: `vi` too
 
+    version.enableNixpkgsReleaseCheck = false;
+
     nixpkgs.useGlobalPackages = true;
 
     extraConfigLuaPre = ''

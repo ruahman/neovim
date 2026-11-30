@@ -6,6 +6,8 @@
     vimAlias = true;
     viAlias = true;
 
+    version.enableNixpkgsReleaseCheck = false;
+
     nixpkgs.useGlobalPackages = true;
 
     clipboard.register = "unnamedplus";
