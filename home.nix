@@ -78,19 +78,35 @@
 
       roslyn.enable = true;
 
+      # blink-cmp = {
+      #   enable = true;
+      #   settings.sources.default = [
+      #     "lsp"
+      #     "path"
+      #     "buffer"
+      #   ];
+      #   # no completion menu in the snacks picker input
+      #   enabled.__raw = ''
+      #     function()
+      #       return vim.bo.filetype ~= "snacks_picker_input"
+      #     end
+      #   '';
+      # };
       blink-cmp = {
         enable = true;
-        settings.sources.default = [
-          "lsp"
-          "path"
-          "buffer"
-        ];
-        # no completion menu in the snacks picker input
-        enabled.__raw = ''
-          function()
-            return vim.bo.filetype ~= "snacks_picker_input"
-          end
-        '';
+        settings = {
+          sources.default = [
+            "lsp"
+            "path"
+            "buffer"
+          ];
+          # no completion menu in the snacks picker input
+          enabled.__raw = ''
+            function()
+              return vim.bo.filetype ~= "snacks_picker_input"
+            end
+          '';
+        };
       };
 
       fidget.enable = true;
