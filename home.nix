@@ -78,20 +78,6 @@
 
       roslyn.enable = true;
 
-      # blink-cmp = {
-      #   enable = true;
-      #   settings.sources.default = [
-      #     "lsp"
-      #     "path"
-      #     "buffer"
-      #   ];
-      #   # no completion menu in the snacks picker input
-      #   enabled.__raw = ''
-      #     function()
-      #       return vim.bo.filetype ~= "snacks_picker_input"
-      #     end
-      #   '';
-      # };
       blink-cmp = {
         enable = true;
         settings = {
@@ -169,24 +155,6 @@
       };
 
       web-devicons.enable = true; # file icons in the tree
-
-      # neo-tree = {
-      #   enable = true;
-      #   settings = {
-      #     close_if_last_window = true; # quit nvim if neo-tree is the only window left
-      #     window = {
-      #       position = "right"; # "left" is the default
-      #       width = 35;
-      #     };
-      #     filesystem = {
-      #       follow_current_file.enabled = false; # highlight the file you're editing
-      #       filtered_items = {
-      #         hide_dotfiles = false;
-      #         hide_gitignored = false;
-      #       };
-      #     };
-      #   };
-      # };
 
       oil.enable = true;
 
