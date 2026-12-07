@@ -86,12 +86,6 @@
             "path"
             "buffer"
           ];
-          # no completion menu in the snacks picker input
-          enabled.__raw = ''
-            function()
-              return vim.bo.filetype ~= "snacks_picker_input"
-            end
-          '';
         };
       };
 
@@ -135,7 +129,6 @@
       mini-jump.enable = true;
       mini-jump2d.enable = true;
       mini-indentscope.enable = true;
-      # mini-completion.enable = true;
       mini-icons.enable = true;
       mini-notify.enable = true;
 
@@ -257,30 +250,6 @@
         ];
       };
 
-      # dashboard.enable = true;
-      dashboard = {
-        enable = true;
-        settings = {
-          theme = "hyper"; # or "doom"
-          config = {
-            header = [
-              ""
-              "  ███╗   ██╗██╗██╗  ██╗██╗   ██╗██╗███╗   ███╗"
-              "  ████╗  ██║██║╚██╗██╔╝██║   ██║██║████╗ ████║"
-              "  ██╔██╗ ██║██║ ╚███╔╝ ██║   ██║██║██╔████╔██║"
-              "  ██║╚██╗██║██║ ██╔██╗ ╚██╗ ██╔╝██║██║╚██╔╝██║"
-              "  ██║ ╚████║██║██╔╝ ██╗ ╚████╔╝ ██║██║ ╚═╝ ██║"
-              "  ╚═╝  ╚═══╝╚═╝╚═╝  ╚═╝  ╚═══╝  ╚═╝╚═╝     ╚═╝"
-              ""
-            ];
-            footer = [
-              ""
-              "Hello, ruahman"
-            ];
-          };
-        };
-      };
-
     };
 
     keymaps = [
@@ -323,12 +292,6 @@
         key = "<leader>G";
         action.__raw = "function() Snacks.picker.git_status() end";
         options.desc = "Git changed files";
-      }
-      {
-        mode = "n";
-        key = "<leader>g";
-        action.__raw = "function() Snacks.picker.git_diff() end";
-        options.desc = "Git diffs";
       }
       {
         mode = "n";
@@ -416,18 +379,6 @@
         key = "gbd";
         action = "<cmd>bdelete<CR>";
         options.desc = "Close buffer";
-      }
-      {
-        mode = "n";
-        key = "<leader>X";
-        action.__raw = "function() require('telescope.builtin').diagnostics() end";
-        options.desc = "Diagnostics (workspace)";
-      }
-      {
-        mode = "n";
-        key = "<leader>x";
-        action.__raw = "function() require('telescope.builtin').diagnostics({ bufnr = 0 }) end";
-        options.desc = "Diagnostics (current file)";
       }
       {
         mode = "n";
