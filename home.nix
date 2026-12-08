@@ -127,25 +127,13 @@
                 |_|   \__,_|\__,_|_| |_|_| |_| |_|\__,_|_| |_|'';
               keys = [
                 {
-                  icon = " ";
-                  key = "f";
-                  desc = "Find File";
-                  action = ":lua Snacks.picker.files()";
-                }
-                {
-                  icon = " ";
-                  key = "g";
-                  desc = "Find Text";
-                  action = ":lua Snacks.picker.grep()";
-                }
-                {
-                  icon = " ";
+                  icon = " ";
                   key = "r";
                   desc = "Recent Files";
                   action = ":lua Snacks.picker.recent()";
                 }
                 {
-                  icon = " ";
+                  icon = "󰩈 ";
                   key = "q";
                   desc = "Quit";
                   action = ":qa";
@@ -160,14 +148,14 @@
                 padding = 1;
               }
               {
-                icon = " ";
+                icon = " ";
                 title = "Recent Files";
                 section = "recent_files";
                 indent = 2;
                 padding = 1;
               }
               {
-                icon = " ";
+                icon = " ";
                 title = "Projects";
                 section = "projects";
                 indent = 2;
