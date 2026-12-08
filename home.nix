@@ -54,7 +54,7 @@
 
     plugins = {
       dropbar.enable = true;
-      lualine.enable = true;
+      # lualine.enable = true;
       treesitter.enable = true;
 
       lsp = {
@@ -198,6 +198,7 @@
       mini-icons.enable = true;
       mini-notify.enable = true;
       mini-tabline.enable = true;
+      mini-statusline.enable = true;
 
       rainbow.enable = true;
 
