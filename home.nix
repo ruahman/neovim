@@ -181,6 +181,9 @@
               height = 0.8;
             };
           };
+          indent = {
+            enabled = true;
+          };
           styles.lazygit = {
             width = 0.9; # 90% of the screen, same as your current setup
             height = 0.9;
@@ -193,7 +196,7 @@
       mini-move.enable = true;
       mini-jump.enable = true;
       mini-jump2d.enable = true;
-      mini-indentscope.enable = true;
+      # mini-indentscope.enable = true;
       mini-icons.enable = true;
       mini-notify.enable = true;
       mini-tabline.enable = true;
