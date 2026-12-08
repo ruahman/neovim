@@ -428,13 +428,13 @@
       {
         mode = "n";
         key = "<S-l>";
-        action.__raw = "function() require('bufferline').cycle(1) end";
+        action = "<cmd>bnext<CR>";
         options.desc = "Next buffer";
       }
       {
         mode = "n";
         key = "<S-h>";
-        action.__raw = "function() require('bufferline').cycle(-1) end";
+        action = "<cmd>bprevious<CR>";
         options.desc = "Prev buffer";
       }
       {
