@@ -166,6 +166,10 @@
           lazygit = {
             enabled = true;
           };
+          styles.lazygit = {
+            width = 0.9; # 90% of the screen, same as your current setup
+            height = 0.9;
+          };
           terminal = {
             win = {
               position = "float";
@@ -179,13 +183,6 @@
           };
           notifier = {
             enabled = true;
-            # timeout = 3000;      # ms before a notification disappears
-            # style = "compact";   # also "fancy" or "minimal"
-            # top_down = true;     # set false to stack from the bottom
-          };
-          styles.lazygit = {
-            width = 0.9; # 90% of the screen, same as your current setup
-            height = 0.9;
           };
         };
       };
@@ -195,9 +192,6 @@
       mini-move.enable = true;
       mini-jump.enable = true;
       mini-jump2d.enable = true;
-      # mini-indentscope.enable = true;
-      # mini-icons.enable = true;
-      # mini-notify.enable = true;
       mini-tabline.enable = true;
       mini-statusline.enable = true;
 
@@ -328,7 +322,7 @@
       }
       {
         mode = "n";
-        key = "<leader>G";
+        key = "<leader>g";
         action.__raw = "function() Snacks.picker.git_status() end";
         options.desc = "Git changed files";
       }
