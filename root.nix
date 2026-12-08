@@ -105,7 +105,7 @@
             ];
             footer = [
               ""
-              "Hello, ruahman"
+              "Hello, root"
             ];
           };
         };
