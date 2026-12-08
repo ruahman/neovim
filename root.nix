@@ -102,9 +102,13 @@
               "  ╚═╝  ╚═╝ ╚═════╝  ╚═════╝    ╚═╝    "
               ""
             ];
-            footer = [
-              ""
-              "Hello, root"
+            shortcut = [
+              {
+                desc = " Quit";
+                group = "DiagnosticError";
+                action = "qa";
+                key = "q";
+              }
             ];
           };
         };
