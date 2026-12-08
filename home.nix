@@ -174,6 +174,14 @@
           lazygit = {
             enabled = true;
           };
+          terminal = {
+            win = {
+              position = "float";
+              border = "rounded";
+              width = 0.8;
+              height = 0.8;
+            };
+          };
           styles.lazygit = {
             width = 0.9; # 90% of the screen, same as your current setup
             height = 0.9;
@@ -234,18 +242,18 @@
         };
       };
 
-      toggleterm = {
-        enable = true;
-        settings = {
-          open_mapping = "[[<c-\\>]]"; # Ctrl-\ toggles the terminal
-          direction = "float"; # or "horizontal" / "vertical" / "tab"
-          float_opts = {
-            border = "rounded";
-            width.__raw = "function() return math.floor(vim.o.columns * 0.8) end";
-            height.__raw = "function() return math.floor(vim.o.lines * 0.8) end";
-          };
-        };
-      };
+      # toggleterm = {
+      #   enable = true;
+      #   settings = {
+      #     open_mapping = "[[<c-\\>]]"; # Ctrl-\ toggles the terminal
+      #     direction = "float"; # or "horizontal" / "vertical" / "tab"
+      #     float_opts = {
+      #       border = "rounded";
+      #       width.__raw = "function() return math.floor(vim.o.columns * 0.8) end";
+      #       height.__raw = "function() return math.floor(vim.o.lines * 0.8) end";
+      #     };
+      #   };
+      # };
 
       conform-nvim = {
         enable = true;
@@ -364,6 +372,15 @@
         key = "<leader>l";
         action.__raw = "function() Snacks.lazygit() end";
         options.desc = "Lazygit";
+      }
+      {
+        mode = [
+          "n"
+          "t"
+        ];
+        key = "<C-\\>";
+        action.__raw = "function() Snacks.terminal.toggle() end";
+        options.desc = "Toggle terminal";
       }
       {
         mode = "n";
