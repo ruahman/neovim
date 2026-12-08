@@ -189,14 +189,6 @@
         };
       };
 
-      # lazygit = {
-      #   enable = true;
-      #   settings = {
-      #     floating_window_scaling_factor = 0.9; # 90% of the screen
-      #     floating_window_use_plenary = 0;
-      #   };
-      # };
-
       mini-ai.enable = true;
       mini-surround.enable = true;
       mini-move.enable = true;
@@ -205,6 +197,7 @@
       mini-indentscope.enable = true;
       mini-icons.enable = true;
       mini-notify.enable = true;
+      mini-tabline.enable = true;
 
       rainbow.enable = true;
 
@@ -225,33 +218,20 @@
 
       oil.enable = true;
 
-      bufferline = {
-        enable = true;
-        settings.options = {
-          diagnostics = "nvim_lsp"; # show LSP error/warning counts on tabs
-          always_show_bufferline = true;
-          separator_style = "thin"; # "slant" | "thin" | "thick" | "padded_slant"
-          offsets = [
-            {
-              filetype = "neo-tree"; # don't draw tabs over your neo-tree
-              text = "File Explorer";
-              highlight = "Directory";
-              text_align = "center";
-            }
-          ];
-        };
-      };
-
-      # toggleterm = {
+      # bufferline = {
       #   enable = true;
-      #   settings = {
-      #     open_mapping = "[[<c-\\>]]"; # Ctrl-\ toggles the terminal
-      #     direction = "float"; # or "horizontal" / "vertical" / "tab"
-      #     float_opts = {
-      #       border = "rounded";
-      #       width.__raw = "function() return math.floor(vim.o.columns * 0.8) end";
-      #       height.__raw = "function() return math.floor(vim.o.lines * 0.8) end";
-      #     };
+      #   settings.options = {
+      #     diagnostics = "nvim_lsp"; # show LSP error/warning counts on tabs
+      #     always_show_bufferline = true;
+      #     separator_style = "thin"; # "slant" | "thin" | "thick" | "padded_slant"
+      #     offsets = [
+      #       {
+      #         filetype = "neo-tree"; # don't draw tabs over your neo-tree
+      #         text = "File Explorer";
+      #         highlight = "Directory";
+      #         text_align = "center";
+      #       }
+      #     ];
       #   };
       # };
 
