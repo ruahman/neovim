@@ -130,12 +130,6 @@
                 }
                 {
                   icon = " ";
-                  key = "n";
-                  desc = "New File";
-                  action = ":ene | startinsert";
-                }
-                {
-                  icon = " ";
                   key = "g";
                   desc = "Find Text";
                   action = ":lua Snacks.picker.grep()";
@@ -177,16 +171,23 @@
               }
             ];
           };
+          lazygit = {
+            enabled = true;
+          };
+          styles.lazygit = {
+            width = 0.9; # 90% of the screen, same as your current setup
+            height = 0.9;
+          };
         };
       };
 
-      lazygit = {
-        enable = true;
-        settings = {
-          floating_window_scaling_factor = 0.9; # 90% of the screen
-          floating_window_use_plenary = 0;
-        };
-      };
+      # lazygit = {
+      #   enable = true;
+      #   settings = {
+      #     floating_window_scaling_factor = 0.9; # 90% of the screen
+      #     floating_window_use_plenary = 0;
+      #   };
+      # };
 
       mini-ai.enable = true;
       mini-surround.enable = true;
@@ -361,7 +362,7 @@
       {
         mode = "n";
         key = "<leader>l";
-        action.__raw = "function() require('lazygit').lazygit() end";
+        action.__raw = "function() Snacks.lazygit() end";
         options.desc = "Lazygit";
       }
       {
