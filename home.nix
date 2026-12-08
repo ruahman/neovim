@@ -63,6 +63,7 @@
           nil_ls.enable = true;
           lua_ls.enable = true;
           ts_ls.enable = true;
+          oxlint.enable = true;
           pyright.enable = true;
           solargraph.enable = true;
           gopls.enable = true;
@@ -74,10 +75,13 @@
         };
       };
 
+      # rust lsp
       rustaceanvim.enable = true;
 
+      # csharp lsp
       roslyn.enable = true;
 
+      # autocomplet
       blink-cmp = {
         enable = true;
         settings = {
@@ -89,6 +93,7 @@
         };
       };
 
+      # show when lsp is loading
       fidget.enable = true;
 
       snacks = {
@@ -184,6 +189,12 @@
           indent = {
             enabled = true;
           };
+          notifier = {
+            enabled = true;
+            # timeout = 3000;      # ms before a notification disappears
+            # style = "compact";   # also "fancy" or "minimal"
+            # top_down = true;     # set false to stack from the bottom
+          };
           styles.lazygit = {
             width = 0.9; # 90% of the screen, same as your current setup
             height = 0.9;
@@ -197,8 +208,8 @@
       mini-jump.enable = true;
       mini-jump2d.enable = true;
       # mini-indentscope.enable = true;
-      mini-icons.enable = true;
-      mini-notify.enable = true;
+      # mini-icons.enable = true;
+      # mini-notify.enable = true;
       mini-tabline.enable = true;
       mini-statusline.enable = true;
 
@@ -233,10 +244,10 @@
               "ruff_format"
               "isort"
             ];
-            javascript = [ "prettier" ];
-            javascriptreact = [ "prettier" ];
-            typescript = [ "prettier" ];
-            typescriptreact = [ "prettier" ];
+            javascript = [ "oxfmt" ];
+            javascriptreact = [ "oxfmt" ];
+            typescript = [ "oxfmt" ];
+            typescriptreact = [ "oxfmt" ];
             json = [ "jq" ];
             rust = [ "rustfmt" ];
             go = [
@@ -265,8 +276,8 @@
             "statix"
             "deadnix"
           ];
-          typescript = [ "eslint" ];
-          javascript = [ "eslint" ];
+          typescript = [ "oxlint" ];
+          javascript = [ "oxlint" ];
           python = [
             "ruff"
             "mypy"
