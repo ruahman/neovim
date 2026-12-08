@@ -53,8 +53,8 @@
     dependencies.fd.enable = true;
 
     plugins = {
-      dropbar.enable = true;
-      # lualine.enable = true;
+      dropbar.enable = true; # breadcrum
+
       treesitter.enable = true;
 
       lsp = {
@@ -91,7 +91,6 @@
 
       fidget.enable = true;
 
-      # smear-cursor.enable = true;
       snacks = {
         enable = true;
         settings = {
@@ -218,23 +217,6 @@
       web-devicons.enable = true; # file icons in the tree
 
       oil.enable = true;
-
-      # bufferline = {
-      #   enable = true;
-      #   settings.options = {
-      #     diagnostics = "nvim_lsp"; # show LSP error/warning counts on tabs
-      #     always_show_bufferline = true;
-      #     separator_style = "thin"; # "slant" | "thin" | "thick" | "padded_slant"
-      #     offsets = [
-      #       {
-      #         filetype = "neo-tree"; # don't draw tabs over your neo-tree
-      #         text = "File Explorer";
-      #         highlight = "Directory";
-      #         text_align = "center";
-      #       }
-      #     ];
-      #   };
-      # };
 
       conform-nvim = {
         enable = true;
@@ -441,8 +423,14 @@
       {
         mode = "n";
         key = "gbd";
-        action = "<cmd>bdelete<CR>";
+        action.__raw = "function() Snacks.bufdelete() end";
         options.desc = "Close buffer";
+      }
+      {
+        mode = "n";
+        key = "gbo";
+        action.__raw = "function() Snacks.bufdelete.other() end";
+        options.desc = "Close other buffers";
       }
       {
         mode = "n";
