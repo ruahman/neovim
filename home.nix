@@ -228,8 +228,10 @@
             ];
             javascript = [ "oxfmt" ];
             javascriptreact = [ "oxfmt" ];
-            typescript = [ "oxfmt" ];
-            typescriptreact = [ "oxfmt" ];
+            # typescript = [ "oxfmt" ];
+            typescript = [ "prettier" ];
+            # typescriptreact = [ "oxfmt" ];
+            typescriptreact = [ "prettier" ];
             json = [ "jq" ];
             rust = [ "rustfmt" ];
             go = [
