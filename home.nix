@@ -198,7 +198,7 @@
       mini-jump2d.enable = true;
       mini-tabline.enable = true; # manages buffers
       mini-statusline.enable = true; # lualine
-      mini.files.enable = true; # top-left explorer
+      mini-files.enable = true; # top-left explorer
 
       oil.enable = true;
 
