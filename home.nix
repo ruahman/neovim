@@ -331,7 +331,7 @@
       }
       {
         mode = "n";
-        key = "<leader>e";
+        key = "<leader>E";
         action.__raw = ''
           function()
             Snacks.explorer()
@@ -341,7 +341,7 @@
       }
       {
         mode = "n";
-        key = "<leader>E";
+        key = "<leader>e";
         action.__raw = ''
           function()
             MiniFiles.open()
@@ -352,7 +352,11 @@
       {
         mode = "n";
         key = "<leader>o";
-        action.__raw = "function() require('oil').open() end";
+        action.__raw = ''
+          function() 
+            require('oil').open() 
+          end
+        '';
         options.desc = "Open Oil file explorer";
       }
       {
