@@ -53,7 +53,8 @@
     dependencies.fd.enable = true;
 
     plugins = {
-      dropbar.enable = true; # breadcrum
+
+      web-devicons.enable = true; # file icons in the tree
 
       treesitter.enable = true;
 
@@ -92,6 +93,9 @@
           ];
         };
       };
+
+      # breadcrum
+      dropbar.enable = true;
 
       # show when lsp is loading
       fidget.enable = true;
@@ -192,8 +196,19 @@
       mini-move.enable = true;
       mini-jump.enable = true;
       mini-jump2d.enable = true;
-      mini-tabline.enable = true;
-      mini-statusline.enable = true;
+      mini-tabline.enable = true; # manages buffers
+      mini-statusline.enable = true; # lualine
+      mini.files.enable = true; # top-left explorer
+
+      oil.enable = true;
+
+      harpoon = {
+        enable = true;
+        settings.settings = {
+          save_on_toggle = true; # save the list when you close the menu
+          sync_on_ui_close = true; # write marks to disk when the menu closes
+        };
+      };
 
       rainbow.enable = true;
 
@@ -209,10 +224,6 @@
           };
         };
       };
-
-      web-devicons.enable = true; # file icons in the tree
-
-      oil.enable = true;
 
       conform-nvim = {
         enable = true;
@@ -326,7 +337,23 @@
             Snacks.explorer()
           end
         '';
-        options.desc = "File Explorer (Neo-tree)";
+        options.desc = "File Explorer";
+      }
+      {
+        mode = "n";
+        key = "<leader>E";
+        action.__raw = ''
+          function()
+            MiniFiles.open()
+          end
+        '';
+        options.desc = "Open Mini File Explorer";
+      }
+      {
+        mode = "n";
+        key = "<leader>o";
+        action.__raw = "function() require('oil').open() end";
+        options.desc = "Open Oil file explorer";
       }
       {
         mode = "n";
@@ -438,12 +465,6 @@
       }
       {
         mode = "n";
-        key = "<leader>o";
-        action.__raw = "function() require('oil').open() end";
-        options.desc = "Open file explorer (oil)";
-      }
-      {
-        mode = "n";
         key = "]c";
         action.__raw = ''
           function()
@@ -469,6 +490,59 @@
           end
         '';
         options.desc = "Prev git change";
+      }
+      {
+        mode = "n";
+        key = "<leader>a";
+        action.__raw = "function() require('harpoon'):list():add() end";
+        options.desc = "Harpoon add file";
+      }
+      {
+        mode = "n";
+        key = "<leader>h";
+        action.__raw = ''
+          function()
+            local harpoon = require("harpoon")
+            harpoon.ui:toggle_quick_menu(harpoon:list())
+          end
+        '';
+        options.desc = "Harpoon menu";
+      }
+      # {
+      #   mode = "n";
+      #   key = "<leader>1";
+      #   action.__raw = "function() require('harpoon'):list():select(1) end";
+      #   options.desc = "Harpoon file 1";
+      # }
+      # {
+      #   mode = "n";
+      #   key = "<leader>2";
+      #   action.__raw = "function() require('harpoon'):list():select(2) end";
+      #   options.desc = "Harpoon file 2";
+      # }
+      # {
+      #   mode = "n";
+      #   key = "<leader>3";
+      #   action.__raw = "function() require('harpoon'):list():select(3) end";
+      #   options.desc = "Harpoon file 3";
+      # }
+      # {
+      #   mode = "n";
+      #   key = "<leader>4";
+      #   action.__raw = "function() require('harpoon'):list():select(4) end";
+      #   options.desc = "Harpoon file 4";
+      # }
+      {
+        mode = "n";
+        key = "]h";
+        action.__raw = "function() require('harpoon'):list():next() end";
+        options.desc = "Harpoon next";
+      }
+      {
+        mode = "n";
+        key = "[h";
+        action.__raw = "function() require('harpoon'):list():prev() end";
+        options.desc = "Harpoon prev";
       }
     ];
 
