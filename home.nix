@@ -324,12 +324,12 @@
         action.__raw = "function() Snacks.picker.grep() end";
         options.desc = "Live grep";
       }
-      # {
-      #   mode = "n";
-      #   key = "<leader>m";
-      #   action.__raw = "function() Snacks.picker.marks() end";
-      #   options.desc = "Marks";
-      # }
+      {
+        mode = "n";
+        key = "<leader>'";
+        action.__raw = "function() Snacks.picker.marks() end";
+        options.desc = "Marks";
+      }
       {
         mode = "n";
         key = "<leader>e";
