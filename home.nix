@@ -324,15 +324,15 @@
         action.__raw = "function() Snacks.picker.grep() end";
         options.desc = "Live grep";
       }
+      # {
+      #   mode = "n";
+      #   key = "<leader>m";
+      #   action.__raw = "function() Snacks.picker.marks() end";
+      #   options.desc = "Marks";
+      # }
       {
         mode = "n";
-        key = "<leader>m";
-        action.__raw = "function() Snacks.picker.marks() end";
-        options.desc = "Marks";
-      }
-      {
-        mode = "n";
-        key = "<leader>E";
+        key = "<leader>e";
         action.__raw = ''
           function()
             Snacks.explorer()
@@ -342,7 +342,7 @@
       }
       {
         mode = "n";
-        key = "<leader>e";
+        key = "<leader>m";
         action.__raw = ''
           function()
             MiniFiles.open()
