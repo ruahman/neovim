@@ -47,7 +47,8 @@
       fileencoding = "utf-8";
     };
 
-    colorschemes.nightfox.enable = true;
+    # colorschemes.nightfox.enable = true;
+    colorschemes.tokyonight.enable = true;
 
     dependencies.ripgrep.enable = true;
     dependencies.fd.enable = true;
